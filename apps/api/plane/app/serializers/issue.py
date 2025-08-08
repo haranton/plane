@@ -15,6 +15,9 @@ from .user import UserLiteSerializer
 from .state import StateLiteSerializer
 from .project import ProjectLiteSerializer
 from .workspace import WorkspaceLiteSerializer
+from .shop import ShopSerializer
+from .customer import CustomerSerializer
+
 from plane.db.models import (
     User,
     Issue,
@@ -763,6 +766,9 @@ class IssueSerializer(DynamicBaseSerializer):
     attachment_count = serializers.IntegerField(read_only=True)
     link_count = serializers.IntegerField(read_only=True)
 
+    shop = ShopSerializer(read_only=True)
+    customer = CustomerSerializer(read_only=True)
+
     class Meta:
         model = Issue
         fields = [
@@ -791,6 +797,8 @@ class IssueSerializer(DynamicBaseSerializer):
             "link_count",
             "is_draft",
             "archived_at",
+            "shop",
+            "customer",
         ]
         read_only_fields = fields
 
@@ -908,9 +916,10 @@ class IssueLiteSerializer(DynamicBaseSerializer):
 class IssueDetailSerializer(IssueSerializer):
     description_html = serializers.CharField()
     is_subscribed = serializers.BooleanField(read_only=True)
+    shops = ShopSerializer(many=True, source='project.shops', read_only=True)
 
     class Meta(IssueSerializer.Meta):
-        fields = IssueSerializer.Meta.fields + ["description_html", "is_subscribed"]
+        fields = IssueSerializer.Meta.fields + ["description_html", "is_subscribed", "shops"]
         read_only_fields = fields
 
 

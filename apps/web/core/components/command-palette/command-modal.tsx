@@ -248,7 +248,7 @@ export const CommandModal: React.FC = observer(() => {
                       }
                     }}
                   >
-                    <div className="relative flex items-center px-4 border-0 border-b border-custom-border-200">
+                    <div className="relative flex items-center px-4 border-0 border-b border-custom-border-200 bg-yellow">
                       <div className="flex items-center gap-2 flex-shrink-0">
                         <Search
                           className="h-4 w-4 text-custom-text-200 flex-shrink-0"

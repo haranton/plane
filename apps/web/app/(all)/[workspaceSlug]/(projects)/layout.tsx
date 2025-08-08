@@ -15,7 +15,7 @@ export default function WorkspaceLayout({ children }: { children: React.ReactNod
           <div id="full-screen-portal" className="inset-0 absolute w-full" />
           <div className="relative flex size-full overflow-hidden">
             <ProjectAppSidebar />
-            <main className="relative flex h-full w-full flex-col overflow-hidden bg-custom-background-100">
+            <main className="relative flex h-full w-full flex-col overflow-hidden bg-custom-background-100s">
               {children}
             </main>
           </div>

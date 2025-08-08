@@ -66,14 +66,14 @@ services:
   # web:
   #   build:
   #     context: .
-  #     dockerfile: ./web/Dockerfile.dev
+  #     dockerfile: ./apps/web/Dockerfile.dev
   #   restart: unless-stopped
   #   networks:
   #     - dev_env
   #   volumes:
   #     - ./web:/app/web
   #   env_file:
-  #     - ./web/.env
+  #     - ./apps/web/.env
   #   depends_on:
   #     - api
   #     - worker

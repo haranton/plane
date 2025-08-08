@@ -60,7 +60,7 @@ export const InboxIssueFilterSelection: FC = observer(() => {
           <FilterPriority searchQuery={filtersSearchQuery} />
         </div>
         {/* assignees */}
-        <div className="py-2">
+        <div className="py-2 bg-yellow">
           <FilterMember
             filterKey="assignees"
             label="Assignees"

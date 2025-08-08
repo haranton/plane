@@ -47,6 +47,7 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
   const { getUserDetails } = useMember();
   const { getStateById } = useProjectState();
   const issue = getIssueById(issueId);
+  console.log(issue);
   if (!issue) return <></>;
 
   const createdByDetails = getUserDetails(issue.created_by);
@@ -60,6 +61,21 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
 
   const maxDate = issue.target_date ? getDate(issue.target_date) : null;
   maxDate?.setDate(maxDate.getDate());
+
+                // Заглушка списка магазинов
+  const shops = [
+    { id: "3338288d-0444-4090-afe5-57a15873b5cc", name: "Магазин 1" },
+    { id: "550e8400-e29b-41d4-a716-446655440000", name: "Магазин 2" },
+    { id: "shop3", name: "Магазин 3" },
+  ];
+
+const onShopChange = (shopId: string | undefined) => {
+  const payload = {
+    shop: shopId ?? null, 
+  };
+
+  issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
+};
 
   return (
     <>
@@ -139,7 +155,7 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
                 </div>
               </div>
             )}
-
+            
             <div className="flex h-8 items-center gap-2">
               <div className="flex w-2/5 flex-shrink-0 items-center gap-1 text-sm text-custom-text-300">
                 <CalendarClock className="h-4 w-4 flex-shrink-0" />
@@ -219,7 +235,7 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
                 />
               </div>
             )}
-
+           
             {projectDetails?.module_view && (
               <div className="flex min-h-8 gap-2">
                 <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
@@ -284,6 +300,25 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
               </div>
             </div>
 
+            <div className="flex min-h-8 gap-2">
+              <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
+                <Tag className="h-4 w-4 flex-shrink-0" />
+                <span>{t("Shop")}</span>
+              </div>
+                <select
+                  className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                  disabled={!isEditable}
+                  value={issue.shop?.id ?? ""}
+                  onChange={(e) => onShopChange(e.target.value || undefined)}
+                >
+                  <option value="">{t("common.no_shop")}</option>
+                  {issue.shops?.map((shop) => (
+                    <option key={shop.id} value={shop.id}>
+                      {shop.name}
+                    </option>
+                  ))}
+                </select>
+            </div>
             <IssueWorklogProperty
               workspaceSlug={workspaceSlug}
               projectId={projectId}

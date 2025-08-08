@@ -17,6 +17,8 @@ from plane.db.mixins import SoftDeletionManager
 from plane.utils.exception_logger import log_exception
 from .project import ProjectBaseModel
 from plane.utils.uuid import convert_uuid_to_integer
+from .customer import Customer
+from .shop import Shop
 
 
 def get_default_properties():
@@ -171,7 +173,26 @@ class Issue(ProjectBaseModel):
         blank=True,
     )
 
+
+
     issue_objects = IssueManager()
+
+    customer = models.ForeignKey(
+        Customer,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="issues",
+        verbose_name="Customer"
+    )
+    shop = models.ForeignKey(
+        Shop,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="issues",
+        verbose_name="Shop"
+    )
 
     class Meta:
         verbose_name = "Issue"

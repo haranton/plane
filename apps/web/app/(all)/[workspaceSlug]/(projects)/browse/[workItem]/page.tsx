@@ -102,7 +102,9 @@ const IssueDetailsPage = observer(() => {
             <Loader.Item height="30px" />
             <Loader.Item height="30px" />
             <Loader.Item height="30px" />
+            2
           </div>
+          
         </Loader>
       ) : (
         workspaceSlug &&
@@ -114,7 +116,7 @@ const IssueDetailsPage = observer(() => {
               projectId={projectId.toString()}
               issueId={issueId.toString()}
               is_archived={!!issue?.archived_at}
-            />
+            />1
           </ProjectAuthWrapper>
         )
       )}

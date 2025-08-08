@@ -557,7 +557,7 @@ class IssueDetailAPIEndpoint(BaseAPIView):
             IssueSerializer(issue, fields=self.fields, expand=self.expand).data,
             status=status.HTTP_200_OK,
         )
-
+    
     @work_item_docs(
         operation_id="put_work_item",
         summary="Update or create work item",

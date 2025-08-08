@@ -83,3 +83,7 @@ from .label import Label
 from .device import Device, DeviceSession
 
 from .sticky import Sticky
+
+from .shop import Shop
+
+from .customer import Customer

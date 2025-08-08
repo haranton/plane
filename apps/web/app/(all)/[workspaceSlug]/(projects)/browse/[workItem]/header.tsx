@@ -31,7 +31,7 @@ export const ProjectIssueDetailsHeader = observer(() => {
   if (!workspaceSlug || !projectId || !issueId) return null;
 
   return (
-    <Header>
+    <Header className="bg-yellow">
       <Header.LeftItem>
         <Breadcrumbs onBack={router.back} isLoading={loader === "init-loader"}>
           <CommonProjectBreadcrumbs
