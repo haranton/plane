@@ -93,6 +93,22 @@ export type TIssue = TBaseIssue & {
   // sourceIssueId is used to store the original issue id when creating a copy of an issue. Used in cloning property values. It is not a part of the API response.
   sourceIssueId?: string;
   state__group?: string | null;
+  shop?: TShop | null;
+  shops?: TShop[] | null;
+  customer?: TCustomer | null;
+  customers?: TCustomer[] | null;
+};
+
+export type TShop = {
+  id: string; 
+  name: string;
+};
+
+export type TCustomer = {
+  id: string; 
+  name: string;
+  phone_number: string;
+  telegram_login: string;
 };
 
 export type TIssueMap = {

@@ -47,7 +47,7 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
   const { getUserDetails } = useMember();
   const { getStateById } = useProjectState();
   const issue = getIssueById(issueId);
-  console.log(issue);
+
   if (!issue) return <></>;
 
   const createdByDetails = getUserDetails(issue.created_by);
@@ -62,20 +62,27 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
   const maxDate = issue.target_date ? getDate(issue.target_date) : null;
   maxDate?.setDate(maxDate.getDate());
 
-                // Заглушка списка магазинов
-  const shops = [
-    { id: "3338288d-0444-4090-afe5-57a15873b5cc", name: "Магазин 1" },
-    { id: "550e8400-e29b-41d4-a716-446655440000", name: "Магазин 2" },
-    { id: "shop3", name: "Магазин 3" },
-  ];
+  const onShopChange = (shopId: string | undefined) => {
+    const payload = {
+      shop: shopId ?? null, 
+    };
 
-const onShopChange = (shopId: string | undefined) => {
-  const payload = {
-    shop: shopId ?? null, 
+    issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
+    console.log(getIssueById(issueId));
   };
 
-  issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
-};
+  const onCustomerChange = (customerId: string | undefined) => {
+    const payload = {
+      customer: customerId ?? null, 
+    };
+
+    issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
+    console.log(getIssueById(issueId)); 
+  };
+
+  const selectedCustomer = issue.customers?.find(
+    (c) => c.id === (typeof issue.customer === "string" ? issue.customer : issue.customer?.id)
+  );
 
   return (
     <>
@@ -306,10 +313,10 @@ const onShopChange = (shopId: string | undefined) => {
                 <span>{t("Shop")}</span>
               </div>
                 <select
-                  className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
-                  disabled={!isEditable}
-                  value={issue.shop?.id ?? ""}
+                  value={typeof issue.shop === "string" ? issue.shop : issue.shop?.id ?? ""}
                   onChange={(e) => onShopChange(e.target.value || undefined)}
+                  disabled={!isEditable}
+                  className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
                 >
                   <option value="">{t("common.no_shop")}</option>
                   {issue.shops?.map((shop) => (
@@ -319,6 +326,37 @@ const onShopChange = (shopId: string | undefined) => {
                   ))}
                 </select>
             </div>
+
+            <div className="flex min-h-8 gap-2">
+                <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
+                  <Tag className="h-4 w-4 flex-shrink-0" />
+                  <span>{t("Customer")}</span>
+                </div>
+                <select
+                  value={typeof issue.customer === "string" ? issue.customer : issue.customer?.id ?? ""}
+                  onChange={(e) => onCustomerChange(e.target.value || undefined)}
+                  disabled={!isEditable}
+                  className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                >
+                  <option value="">{t("common.no_customer")}</option>
+                  {issue.customers?.map((customer) => (
+                    <option key={customer.id} value={customer.id}>
+                      {customer.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {selectedCustomer && (
+                <div className="mt-4 space-y-1 text-sm text-custom-text-700">
+                  <div>
+                    <strong>{t("Phone")}:</strong> {selectedCustomer.phone_number}
+                  </div>
+                  <div>
+                    <strong>{t("Telegram")}:</strong> {selectedCustomer.telegram_login}
+                  </div>
+                </div>
+              )}
             <IssueWorklogProperty
               workspaceSlug={workspaceSlug}
               projectId={projectId}

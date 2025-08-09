@@ -917,9 +917,10 @@ class IssueDetailSerializer(IssueSerializer):
     description_html = serializers.CharField()
     is_subscribed = serializers.BooleanField(read_only=True)
     shops = ShopSerializer(many=True, source='project.shops', read_only=True)
+    customers = CustomerSerializer(many=True, source='project.customers', read_only=True)
 
     class Meta(IssueSerializer.Meta):
-        fields = IssueSerializer.Meta.fields + ["description_html", "is_subscribed", "shops"]
+        fields = IssueSerializer.Meta.fields + ["description_html", "is_subscribed", "shops", "customers"]
         read_only_fields = fields
 
 

@@ -196,8 +196,9 @@ export class IssueStore implements IIssueStore {
       is_subscribed: issue?.is_subscribed,
       is_epic: issue?.is_epic,
       shop: issue?.shop,
+      shops: issue?.shops,
       customer: issue?.customer,
-      shops: issue?.shops
+      customers: issue?.customers,
     };
 
     this.rootIssueDetailStore.rootIssueStore.issues.addIssue([issuePayload]);
