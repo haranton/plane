@@ -97,6 +97,10 @@ export type TIssue = TBaseIssue & {
   shops?: TShop[] | null;
   customer?: TCustomer | null;
   customers?: TCustomer[] | null;
+  budget_sourсe?: string;
+  budget_sourсe_display?: string;
+  budget_source_options?: { value: string; label: string }[]; 
+  is_revision?: boolean;
 };
 
 export type TShop = {

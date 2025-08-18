@@ -84,6 +84,15 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
     (c) => c.id === (typeof issue.customer === "string" ? issue.customer : issue.customer?.id)
   );
 
+  const onBudgetSourceChange = (budgetSource: string | undefined) => {
+  const payload = {
+    budget_source: budgetSource ?? "", // если ничего не выбрано, ставим null
+  };
+
+  issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
+  console.log(getIssueById(issueId));
+};
+
   return (
     <>
       <div className="flex items-center h-full w-full flex-col divide-y-2 divide-custom-border-200 overflow-hidden">
@@ -357,6 +366,44 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
                   </div>
                 </div>
               )}
+
+              <div className="flex min-h-8 gap-2">
+                <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
+                  <Tag className="h-4 w-4 flex-shrink-0" />
+                  <span>{t("Budget Source")}</span>
+                </div>
+                <select
+                  value={issue.budget_sourсe}
+                  onChange={(e) =>
+                    onBudgetSourceChange(e.target.value)
+                  }
+                  className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                >
+                  {issue.budget_source_options?.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex min-h-8 gap-2 items-center">
+                <div className="flex w-2/5 flex-shrink-0 gap-1 text-sm text-custom-text-300">
+                  <span>{t("Is Revision")}</span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={issue.is_revision}
+                  onChange={(e) => {
+                    const payload = {
+                      is_revision: e.target.checked,
+                    };
+                    issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
+                  }}
+                  className="h-4 w-4"
+                />
+              </div>
+
             <IssueWorklogProperty
               workspaceSlug={workspaceSlug}
               projectId={projectId}

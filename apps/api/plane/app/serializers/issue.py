@@ -768,6 +768,21 @@ class IssueSerializer(DynamicBaseSerializer):
 
     shop = ShopSerializer(read_only=True)
     customer = CustomerSerializer(read_only=True)
+    is_revision = serializers.BooleanField() 
+
+    budget_source = serializers.ChoiceField(
+        choices=Issue.BudgetSource.choices,
+        default=Issue.BudgetSource.SUPPORT
+    )
+    budget_source_display = serializers.CharField(
+        source="get_budget_source_display", 
+        read_only=True
+    )
+
+    budget_source_options = serializers.SerializerMethodField()
+
+    def get_budget_source_options(self, obj):
+        return [{"value": v, "label": l} for v, l in Issue.BudgetSource.choices]
 
     class Meta:
         model = Issue
@@ -799,6 +814,10 @@ class IssueSerializer(DynamicBaseSerializer):
             "archived_at",
             "shop",
             "customer",
+            "budget_source",          
+            "budget_source_display",  
+            "is_revision",     
+            "budget_source_options",      
         ]
         read_only_fields = fields
 

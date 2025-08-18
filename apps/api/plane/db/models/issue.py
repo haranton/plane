@@ -111,6 +111,9 @@ class Issue(ProjectBaseModel):
         ("low", "Low"),
         ("none", "None"),
     )
+    class BudgetSource(models.TextChoices):
+        SUPPORT = "support", "Поддержка"
+        EXTRA = "extra", "Дополнительно"
     parent = models.ForeignKey(
         "self",
         on_delete=models.CASCADE,
@@ -192,6 +195,19 @@ class Issue(ProjectBaseModel):
         blank=True,
         related_name="issues",
         verbose_name="Shop"
+    )
+
+    is_revision = models.BooleanField(
+        verbose_name="revision",
+        default=False
+    )
+
+    budget_source = models.CharField(
+        "Источник бюджета",
+        max_length=20,
+        choices=BudgetSource.choices,
+        default=BudgetSource.SUPPORT, 
+        db_index=True,
     )
 
     class Meta:

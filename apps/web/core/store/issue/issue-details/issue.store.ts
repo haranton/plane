@@ -199,6 +199,10 @@ export class IssueStore implements IIssueStore {
       shops: issue?.shops,
       customer: issue?.customer,
       customers: issue?.customers,
+      budget_sourсe: issue?.budget_sourсe,
+      budget_sourсe_display: issue?.budget_sourсe_display,
+      budget_source_options: issue?.budget_source_options,
+      is_revision: issue?.is_revision,
     };
 
     this.rootIssueDetailStore.rootIssueStore.issues.addIssue([issuePayload]);
