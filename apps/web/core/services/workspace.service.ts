@@ -385,4 +385,19 @@ export class WorkspaceService extends APIService {
         throw error?.response;
       });
   }
+
+  async getWorkspaceReport(workspaceSlug: string, params?: { period?: string; assignee?: string }): Promise<any> {
+  const query = new URLSearchParams({
+    period: params?.period ?? "this_week",
+    ...(params?.assignee ? { assignee: params.assignee } : {}),
+  }).toString();
+
+  return this.get(`/api/workspaces/${workspaceSlug}/issues/report/?${query}`)
+    .then((response) => response?.data)
+    .catch((error) => {
+      throw error?.response?.data;
+    });
+  }
 }
+
+
