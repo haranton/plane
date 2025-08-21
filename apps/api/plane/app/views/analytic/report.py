@@ -9,8 +9,6 @@ import debugpy
 
 
 class IssueReportEndpoint(APIView):
-    authentication_classes = []  
-    permission_classes = [AllowAny]
 
     def get(self, request, slug):
         today = now().date()
