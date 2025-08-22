@@ -17,9 +17,16 @@ export const ProfileNavbar: React.FC<Props> = (props) => {
   const { isAuthorized } = props;
   const { t } = useTranslation();
   const { workspaceSlug, userId } = useParams();
-  const pathname = usePathname();
+  const pathname = usePathname(); 
 
-  const tabsList = isAuthorized ? [...PROFILE_VIEWER_TAB, ...PROFILE_ADMINS_TAB] : PROFILE_VIEWER_TAB;
+  const newTab = {
+          key: "reports",
+          route: "reports",
+          i18n_label: "Completed tasks",
+          selected: "/reports/",
+  }
+
+  const tabsList = isAuthorized ? [...PROFILE_VIEWER_TAB, ...PROFILE_ADMINS_TAB, newTab] : PROFILE_VIEWER_TAB;
 
   return (
     <Header variant={EHeaderVariant.SECONDARY} showOnMobile={false}>

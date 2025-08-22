@@ -59,11 +59,15 @@ class IssueReportEndpoint(APIView):
     def fetch_done_issues(slug, start, end, assignee_id):
 
         query = """
-            select issues.name, 
-                   issue_assignees.assignee_id,
-                   estimate_points.value as estimate,
-                   issues.completed_at,
-                   states.name as state
+            select issues.id,
+                issues.name, 
+                issue_assignees.assignee_id,
+                issues.sequence_id,
+                coalesce(estimate_points.value::numeric, 0.5) as estimate,
+                issues.completed_at,
+                states.name as state,
+                projects.id as projects_id,
+	            projects.identifier
             from issues 
             inner join issue_assignees 
                 on issues.id = issue_assignees.issue_id 
@@ -76,6 +80,8 @@ class IssueReportEndpoint(APIView):
                and issues.workspace_id = states.workspace_id 
             inner join workspaces 
                 on issues.workspace_id = workspaces.id
+            inner join projects 
+                on issues.project_id = projects.id
             where states.name = 'Done'
               and workspaces.slug = %s
                 and issues.completed_at >= %s

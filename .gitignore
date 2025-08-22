@@ -95,3 +95,6 @@ dev-editor
 # Redis
 *.rdb
 *.rdb.gz
+docker-compose-local.yml
+apps/api/bin/docker-entrypoint-api-local.sh
+apps/api/requirements/local.txt

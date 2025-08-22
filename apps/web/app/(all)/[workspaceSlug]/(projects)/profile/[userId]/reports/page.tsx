@@ -14,6 +14,8 @@ interface Issue {
   completed_at: string;
   state: string;
   project_id: string;
+  sequence_id: string;
+  identifier: string;
 
 }
 
@@ -35,16 +37,14 @@ export default function ReportPage({ params }: { params: { workspaceSlug: string
   const { issue: { getIssueById } } = useIssueDetail();
 
   const getWorkItemLink = (issue: Issue) => {
-    const fullIssue = getIssueById(issue.id);
-    const projectIdentifier = fullIssue ? getProjectIdentifierById(fullIssue.project_id) : undefined;
 
     return generateWorkItemLink({
       workspaceSlug: params.workspaceSlug,
-      projectId: fullIssue?.project_id || issue.project_id,
+      projectId: issue.project_id,
       issueId: issue.id,
-      projectIdentifier,
-      sequenceId: fullIssue?.sequence_id,
-      isEpic: fullIssue?.is_epic || false,
+      projectIdentifier: issue.identifier,
+      sequenceId: issue.sequence_id,
+      isEpic: false,
     });
   };
 
@@ -144,7 +144,7 @@ return (
                   rel="noopener noreferrer"
                   className="text-custom-primary hover:underline"
                 >
-                  {issue.name}
+                  {issue.identifier + "-" + issue.sequence_id + " " + issue.name}
                 </a>
               </td>
               <td className="border px-3 py-2">{issue.estimate}</td>

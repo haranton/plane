@@ -14,7 +14,6 @@ import {
   Card,
   ECardSpacing,
   ECardDirection,
-  Button,
 } from "@plane/ui";
 
 type Props = {
@@ -50,13 +49,6 @@ export const ProfileStats: React.FC<Props> = ({ userProfile }) => {
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-medium">{t("profile.stats.overview")}</h3>
-
-        {/* Кнопка-ссылка на /workspaceSlug/reports */}
-        <Link href={`/${workspaceSlug}/reports`}>
-          <Button size="sm" variant="primary">
-            {t("Closed issues")}
-          </Button>
-        </Link>
       </div>
 
       {userProfile ? (
