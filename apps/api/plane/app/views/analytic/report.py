@@ -25,7 +25,7 @@ class IssueReportEndpoint(APIView):
 
         issues = self.fetch_done_issues(slug, start_dt, end_dt, assignee_id)
 
-        total_estimate = sum([int(row["estimate"]) or 0 for row in issues])
+        total_estimate = sum([float(row["estimate"]) or 0 for row in issues])
 
         return Response(
             {
@@ -72,7 +72,7 @@ class IssueReportEndpoint(APIView):
             inner join issue_assignees 
                 on issues.id = issue_assignees.issue_id 
                and issues.workspace_id = issue_assignees.workspace_id 
-            inner join estimate_points 
+            left join estimate_points 
                 on issues.estimate_point_id = estimate_points.id 
                and issues.workspace_id = estimate_points.workspace_id 
             inner join states 
