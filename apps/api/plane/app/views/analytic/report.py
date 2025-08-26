@@ -5,8 +5,6 @@ from rest_framework.permissions import AllowAny
 from django.db import connection
 from django.utils.timezone import now
 import datetime
-import debugpy
-
 
 class IssueReportEndpoint(APIView):
 
