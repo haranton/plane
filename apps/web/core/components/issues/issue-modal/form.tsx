@@ -500,7 +500,103 @@ export const IssueFormRoot: FC<IssueFormProps> = observer((props) => {
                   setLabelModal={setLabelModal}
                   setSelectedParentIssue={setSelectedParentIssue}
                 />
+                
+                {/* Ваш блок с чекбоксом Revision */}
+                <div className="flex min-h-8 gap-2 items-center mt-3">
+                  <div className="flex w-2/5 flex-shrink-0 gap-1 text-sm text-custom-text-300">
+                    <span>{t("Development")}</span>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={watch("is_revision") || false}
+                    onChange={(e) => {
+                      setValue("is_revision", e.target.checked);
+                      handleFormChange();
+                    }}
+                    className="h-4 w-4"
+                  />
+                </div>
+
+                {/* Блок с магазином */}
+                {/* <div className="flex min-h-8 gap-2 mt-3">
+                  <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
+                    <span>{t("Shop")}</span>
+                  </div>
+                  <select
+                    value={watch("shop_id") || ""}
+                    onChange={(e) => {
+                      setValue("shop_id", e.target.value ? e.target.value : null);
+                      handleFormChange();
+                    }}
+                    className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                  >
+                    <option value="">{t("common.no_shop")}</option>
+                    {projectDetails?.shops?.map((shop) => (
+                      <option key={shop.id} value={shop.id}>
+                        {shop.name}
+                      </option>
+                    ))}
+                  </select>
+                </div> */}
+
+                {/* Блок с клиентом */} 
+                {/* <div className="flex min-h-8 gap-2 mt-3">
+                  <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
+                    <span>{t("Customer")}</span>
+                  </div>
+                  <select
+                    value={watch("customer_id") || ""}
+                    onChange={(e) => {
+                      setValue("customer_id", e.target.value ? e.target.value : null);
+                      handleFormChange();
+                    }}
+                    className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                  >
+                    <option value="">{t("common.no_customer")}</option>
+                    {projectDetails?.customers?.map((customer) => (
+                      <option key={customer.id} value={customer.id}>
+                        {customer.name}
+                      </option>
+                    ))}
+                  </select>
+                </div> */}
+
+                {/* Информация о выбранном клиенте */}
+                {/* {watch("customer_id") && (
+                  <div className="mt-2 space-y-1 text-sm text-custom-text-700 pl-[40%]">
+                    <div>
+                      <strong>{t("Phone")}:</strong> {projectDetails?.customers?.find(c => c.id === watch("customer_id"))?.phone_number || "N/A"}
+                    </div>
+                    <div>
+                      <strong>{t("Telegram")}:</strong> {projectDetails?.customers?.find(c => c.id === watch("customer_id"))?.telegram_login || "N/A"}
+                    </div>
+                  </div>
+                )}
+
+                {/* Блок с источником бюджета */}
+                {/* <div className="flex min-h-8 gap-2 mt-3">
+                  <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
+                    <span>{t("Budget Source")}</span>
+                  </div>
+                  <select
+                    value={watch("budget_source") || ""}
+                    onChange={(e) => {
+                      setValue("budget_source", e.target.value);
+                      handleFormChange();
+                    }}
+                    className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                  >
+                    <option value="">{t("common.select_option")}</option>
+                    {BUDGET_SOURCE_OPTIONS?.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div> */}
               </div>
+
+              
               <div className="flex items-center justify-end gap-4 py-3" tabIndex={getIndex("create_more")}>
                 {!data?.id && (
                   <div
