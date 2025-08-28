@@ -3,6 +3,7 @@ import { observer } from "mobx-react";
 import { createPortal } from "react-dom";
 // types
 import { EIssueServiceType, TNameDescriptionLoader } from "@plane/types";
+import { BUDGET_SOURCE_OPTIONS } from "@plane/constants";
 // components
 import { cn } from "@plane/utils";
 import {
@@ -198,6 +199,85 @@ export const IssueView: FC<IIssueView> = observer((props) => {
                       issueOperations={issueOperations}
                       disabled={disabled || is_archived}
                     />
+
+                    {/* Additional fields before IssueActivity */}
+                    <div className="flex flex-col gap-3">
+
+                      {/* Shop */}
+                      <div className="flex items-center gap-2">
+                        <label className="w-1/3 text-sm text-custom-text-300">{("Shop")}</label>
+                        <select
+                          value={issue.shop?.id ?? ""}
+                          onChange={(e) => {
+                            const selectedShop = issue.shops?.find((s) => s.id === e.target.value) ?? null;
+                            issueOperations.update(workspaceSlug, projectId, issueId, { shop: selectedShop });
+                          }}
+                          className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                        >
+                          <option value="">{"common.no_shop"}</option>
+                          {issue.shops?.map((shop) => (
+                            <option key={shop.id} value={shop.id}>
+                              {shop.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* Customer */}
+                      <div className="flex items-center gap-2">
+                        <label className="w-1/3 text-sm text-custom-text-300">{("Customer")}</label>
+                        <select
+                          value={issue.customer?.id ?? ""}
+                          onChange={(e) => {
+                            const selectedCustomer = issue.customers?.find((c) => c.id === e.target.value) ?? null;
+                            issueOperations.update(workspaceSlug, projectId, issueId, { customer: selectedCustomer });
+                          }}
+                          className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                        >
+                          <option value="">{"common.no_customer"}</option>
+                          {issue.customers?.map((customer) => (
+                            <option key={customer.id} value={customer.id}>
+                              {customer.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* Budget Source */}
+                      <div className="flex items-center gap-2">
+                        <label className="w-1/3 text-sm text-custom-text-300">{("Budget Source")}</label>
+                        <select
+                          value={issue.budget_source ?? BUDGET_SOURCE_OPTIONS[0].value}
+                          onChange={(e) =>
+                            issueOperations.update(workspaceSlug, projectId, issueId, {
+                              budget_source: e.target.value,
+                            })
+                          }
+                          className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                        >
+                          {BUDGET_SOURCE_OPTIONS.map((option) => (
+                            <option key={option.value} value={option.value}>
+                              {option.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* Is Revision */}
+                      <div className="flex items-center gap-2">
+                        <label className="w-1/3 text-sm text-custom-text-300">{("Is Revision")}</label>
+                        <input
+                          type="checkbox"
+                          checked={issue.is_revision}
+                          onChange={(e) =>
+                            issueOperations.update(workspaceSlug, projectId, issueId, {
+                              is_revision: e.target.checked,
+                            })
+                          }
+                          className="h-4 w-4"
+                        />
+                      </div>
+                    </div>
 
                     <IssueActivity
                       workspaceSlug={workspaceSlug}
