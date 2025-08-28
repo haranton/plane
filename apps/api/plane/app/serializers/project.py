@@ -23,11 +23,20 @@ from plane.utils.content_validator import (
 class ProjectSerializer(BaseSerializer):
     workspace_detail = WorkspaceLiteSerializer(source="workspace", read_only=True)
     inbox_view = serializers.BooleanField(read_only=True, source="intake_view")
+    
+    shops = serializers.SerializerMethodField()
+    customers = serializers.SerializerMethodField()
 
     class Meta:
         model = Project
         fields = "__all__"
         read_only_fields = ["workspace", "deleted_at"]
+    
+    def get_shops(self, obj):
+        return [{"id": s.id, "name": s.name} for s in obj.shops.all()]
+    
+    def get_customers(self, obj):
+        return [{"id": s.id, "name": s.name} for s in obj.customers.all()]
 
     def validate_name(self, name):
         project_id = self.instance.id if self.instance else None
@@ -124,6 +133,15 @@ class ProjectListSerializer(DynamicBaseSerializer):
     members = serializers.SerializerMethodField()
     cover_image_url = serializers.CharField(read_only=True)
     inbox_view = serializers.BooleanField(read_only=True, source="intake_view")
+
+    shops = serializers.SerializerMethodField()
+    customers = serializers.SerializerMethodField()
+
+    def get_shops(self, obj):
+        return [{"id": s.id, "name": s.name} for s in obj.shops.all()]
+    
+    def get_customers(self, obj):
+        return [{"id": s.id, "name": s.name} for s in obj.customers.all()]
 
     def get_members(self, obj):
         project_members = getattr(obj, "members_list", None)

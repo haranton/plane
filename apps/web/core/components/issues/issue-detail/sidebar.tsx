@@ -1,5 +1,5 @@
 "use client";
-
+import { BUDGET_SOURCE_OPTIONS } from "@plane/constants";
 import React from "react";
 import { observer } from "mobx-react";
 import { CalendarCheck2, CalendarClock, LayoutPanelTop, Signal, Tag, Triangle, UserCircle2, Users } from "lucide-react";
@@ -84,14 +84,15 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
     (c) => c.id === (typeof issue.customer === "string" ? issue.customer : issue.customer?.id)
   );
 
-  const onBudgetSourceChange = (budgetSource: string | undefined) => {
-  const payload = {
-    budget_source: budgetSource ?? "", // если ничего не выбрано, ставим null
-  };
+  const onBudgetSourceChange = (budgetSource: string) => {
+    const valueToSave = budgetSource || BUDGET_SOURCE_OPTIONS[0].value;
 
-  issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
-  console.log(getIssueById(issueId));
-};
+    issueOperations.update(workspaceSlug, projectId, issueId, {
+      budget_source: valueToSave,
+    } as any);
+
+    console.log(getIssueById(issueId));
+  };
 
   return (
     <>
@@ -373,13 +374,15 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
                   <span>{t("Budget Source")}</span>
                 </div>
                 <select
-                  value={issue.budget_sourсe}
-                  onChange={(e) =>
-                    onBudgetSourceChange(e.target.value)
-                  }
+                  value={issue.budget_source ?? BUDGET_SOURCE_OPTIONS[0].value} // используем дефолт только если поле пустое
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    onBudgetSourceChange(value);
+                  }}
                   className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                  disabled={!isEditable}
                 >
-                  {issue.budget_source_options?.map((option) => (
+                  {BUDGET_SOURCE_OPTIONS.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
                     </option>

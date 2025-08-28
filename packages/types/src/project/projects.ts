@@ -3,6 +3,7 @@ import { TUserPermissions } from "../enums";
 import { TStateGroups } from "../state";
 import type { IUser, IUserLite } from "../users";
 import type { IWorkspace } from "../workspace";
+import type { TShop as TIssueShop, TCustomer as TIssueCustomer } from "../issues/issue";
 
 export enum EUserProjectRoles {
   ADMIN = 20,
@@ -33,6 +34,12 @@ export interface IPartialProject {
   // actor
   created_by?: string;
   updated_by?: string;
+  shops?: TIssueShop[] | null;
+  customers?: TIssueCustomer[] | null;
+  budget_source?: string;
+  budget_source_display?: string;
+  budget_source_options?: { value: string; label: string }[]; 
+  is_revision?: boolean;
 }
 
 export interface IProject extends IPartialProject {

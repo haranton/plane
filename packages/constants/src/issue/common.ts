@@ -361,3 +361,9 @@ export const FILTER_TO_ISSUE_MAP: Partial<Record<keyof IIssueFilterOptions, keyo
   issue_type: "type_id",
   state_group: "state__group",
 } as const;
+
+
+export const BUDGET_SOURCE_OPTIONS = [
+  { value: "support", label: "Поддержка" },
+  { value: "extra", label: "Дополнительно" },
+];
