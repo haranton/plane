@@ -109,7 +109,7 @@ export const IssueCustomProperties = ({
 
       {/* Is Revision */}
       <div className="flex items-center gap-2">
-        <label className="w-2/5 text-sm text-custom-text-300">{t("Is Revision")}</label>
+        <label className="w-2/5 text-sm text-custom-text-300">{t("Development")}</label>
         <Controller
           name="is_revision"
           control={control}

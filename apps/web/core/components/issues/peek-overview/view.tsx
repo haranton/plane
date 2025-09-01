@@ -204,44 +204,44 @@ export const IssueView: FC<IIssueView> = observer((props) => {
                     <div className="flex flex-col gap-3">
 
                       {/* Shop */}
-                      <div className="flex items-center gap-2">
-                        <label className="w-1/3 text-sm text-custom-text-300">{("Shop")}</label>
-                        <select
-                          value={issue.shop?.id ?? ""}
-                          onChange={(e) => {
-                            const selectedShop = issue.shops?.find((s) => s.id === e.target.value) ?? null;
-                            issueOperations.update(workspaceSlug, projectId, issueId, { shop: selectedShop });
-                          }}
-                          className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
-                        >
-                          <option value="">{"common.no_shop"}</option>
-                          {issue.shops?.map((shop) => (
-                            <option key={shop.id} value={shop.id}>
-                              {shop.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                    <div className="flex items-center gap-2">
+                      <label className="w-1/3 text-sm text-custom-text-300">{("Shop")}</label>
+                      <select
+                        value={typeof issue.shop === "string" ? issue.shop : issue.shop?.id ?? ""}
+                        onChange={(e) => {
+                          const value = e.target.value || null;
+                          issueOperations.update(workspaceSlug, projectId, issueId, { shop: value } as any);
+                        }}
+                        className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                      >
+                        <option value="">{("common.no_shop")}</option>
+                        {issue.shops?.map((shop) => (
+                          <option key={shop.id} value={shop.id}>
+                            {shop.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                      {/* Customer */}
-                      <div className="flex items-center gap-2">
-                        <label className="w-1/3 text-sm text-custom-text-300">{("Customer")}</label>
-                        <select
-                          value={issue.customer?.id ?? ""}
-                          onChange={(e) => {
-                            const selectedCustomer = issue.customers?.find((c) => c.id === e.target.value) ?? null;
-                            issueOperations.update(workspaceSlug, projectId, issueId, { customer: selectedCustomer });
-                          }}
-                          className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
-                        >
-                          <option value="">{"common.no_customer"}</option>
-                          {issue.customers?.map((customer) => (
-                            <option key={customer.id} value={customer.id}>
-                              {customer.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                    {/* Customer */}
+                    <div className="flex items-center gap-2">
+                      <label className="w-1/3 text-sm text-custom-text-300">{("Customer")}</label>
+                      <select
+                        value={typeof issue.customer === "string" ? issue.customer : issue.customer?.id ?? ""}
+                        onChange={(e) => {
+                          const value = e.target.value || null;
+                          issueOperations.update(workspaceSlug, projectId, issueId, { customer: value } as any);
+                        }}
+                        className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
+                      >
+                        <option value="">{("common.no_customer")}</option>
+                        {issue.customers?.map((customer) => (
+                          <option key={customer.id} value={customer.id}>
+                            {customer.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
                       {/* Budget Source */}
                       <div className="flex items-center gap-2">

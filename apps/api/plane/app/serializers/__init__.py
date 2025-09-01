@@ -130,3 +130,11 @@ from .draft import (
     DraftIssueSerializer,
     DraftIssueDetailSerializer,
 )
+
+from .shop import (
+    ShopSerializer
+)
+
+from .customer import(
+    CustomerSerializer
+)

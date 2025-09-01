@@ -17,6 +17,8 @@ from .views import urlpatterns as view_urls
 from .webhook import urlpatterns as webhook_urls
 from .workspace import urlpatterns as workspace_urls
 from .timezone import urlpatterns as timezone_urls
+from .shop import urlpatterns as shop_urls
+from .customer import urlpatterns as customer_urls
 
 urlpatterns = [
     *analytic_urls,
@@ -38,4 +40,6 @@ urlpatterns = [
     *api_urls,
     *webhook_urls,
     *timezone_urls,
+    *shop_urls,
+    *customer_urls,
 ]

@@ -106,6 +106,7 @@ export type TIssue = TBaseIssue & {
 export type TShop = {
   id: string; 
   name: string;
+  project: string;
 };
 
 export type TCustomer = {
@@ -113,6 +114,7 @@ export type TCustomer = {
   name: string;
   phone_number: string;
   telegram_login: string;
+  project: string;
 };
 
 export type TIssueMap = {

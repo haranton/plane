@@ -392,7 +392,7 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
 
               <div className="flex min-h-8 gap-2 items-center">
                 <div className="flex w-2/5 flex-shrink-0 gap-1 text-sm text-custom-text-300">
-                  <span>{t("Is Revision")}</span>
+                  <span>{t("Development")}</span>
                 </div>
                 <input
                   type="checkbox"

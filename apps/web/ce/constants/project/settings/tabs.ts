@@ -62,6 +62,22 @@ export const PROJECT_SETTINGS = {
     highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/automations/`,
     Icon: SettingIcon,
   },
+    shops: {
+    key: "shops",
+    i18n_label: "Shops",
+    href: `/shops`,
+    access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
+    highlight: (pathname: string, baseUrl: string) => pathname.startsWith(`${baseUrl}/shops`),
+    Icon: SettingIcon,
+  },
+  customers: {
+    key: "customers",
+    i18n_label: "Customers",
+    href: `/customers`,
+    access: [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
+    highlight: (pathname: string, baseUrl: string) => pathname.startsWith(`${baseUrl}/customers`),
+    Icon: SettingIcon,
+  },
 };
 
 export const PROJECT_SETTINGS_LINKS: {
@@ -79,4 +95,6 @@ export const PROJECT_SETTINGS_LINKS: {
   PROJECT_SETTINGS["labels"],
   PROJECT_SETTINGS["estimates"],
   PROJECT_SETTINGS["automations"],
+  PROJECT_SETTINGS["shops"], 
+  PROJECT_SETTINGS["customers"], 
 ];

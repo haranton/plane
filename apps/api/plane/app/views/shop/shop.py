@@ -1,0 +1,23 @@
+from rest_framework import viewsets
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+from plane.db.models import Shop, Project
+from plane.app.serializers import ShopSerializer
+from django.shortcuts import get_object_or_404
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import csrf_exempt
+
+@method_decorator(csrf_exempt, name='dispatch')
+class ShopViewSet(viewsets.ModelViewSet):
+    serializer_class = ShopSerializer
+    # permission_classes = [IsAuthenticated]
+    permission_classes = [] 
+
+    def get_queryset(self):
+        project_id = self.kwargs.get("project_id")
+        return Shop.objects.filter(project_id=project_id).order_by("name")
+
+    def perform_create(self, serializer):
+        project_id = self.kwargs.get("project_id")
+        project = get_object_or_404(Project, id=project_id)
+        serializer.save(project=project)

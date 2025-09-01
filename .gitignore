@@ -98,3 +98,4 @@ dev-editor
 docker-compose-local.yml
 apps/api/bin/docker-entrypoint-api-local.sh
 apps/api/requirements/local.txt
+apps/api/plane/settings/common.py

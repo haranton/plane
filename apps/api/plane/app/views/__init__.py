@@ -239,3 +239,11 @@ from .timezone.base import TimezoneEndpoint
 from .analytic.report import (
     IssueReportEndpoint
 )
+
+from .shop.shop import(
+    ShopViewSet
+)
+
+from .customer.customer import(
+    CustomerViewSet
+)

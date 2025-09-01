@@ -43,6 +43,7 @@ from plane.utils.host import base_host
 
 
 class ProjectViewSet(BaseViewSet):
+    #permission_classes = [AllowAny]
     serializer_class = ProjectListSerializer
     model = Project
     webhook_event = "project"
