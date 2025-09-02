@@ -9,7 +9,7 @@ import { ETabIndices, DEFAULT_WORK_ITEM_FORM_VALUES } from "@plane/constants";
 import { EditorRefApi } from "@plane/editor";
 // i18n
 import { useTranslation } from "@plane/i18n";
-import { EIssuesStoreType, TIssue, TWorkspaceDraftIssue } from "@plane/types";
+import { EIssuesStoreType, TIssue, TWorkspaceDraftIssue, TShop, TCustomer } from "@plane/types";
 // hooks
 import { Button, ToggleSwitch, TOAST_TYPE, setToast } from "@plane/ui";
 import {
@@ -67,6 +67,7 @@ export interface IssueFormProps {
 }
 
 export const IssueFormRoot: FC<IssueFormProps> = observer((props) => {
+  
   const { t } = useTranslation();
   const {
     data,
@@ -107,7 +108,7 @@ export const IssueFormRoot: FC<IssueFormProps> = observer((props) => {
   const { workspaceSlug, projectId: routeProjectId } = useParams();
 
   // store hooks
-  const { getProjectById } = useProject();
+  const { getProjectById, fetchProjectDetails } = useProject();
   const {
     workItemTemplateId,
     isApplyingTemplate,
@@ -157,7 +158,28 @@ export const IssueFormRoot: FC<IssueFormProps> = observer((props) => {
   const projectDetails = projectId ? getProjectById(projectId) : undefined;
   const isDisabled = isSubmitting || isApplyingTemplate;
 
+  const [shops, setShops] = useState<TShop[]>([]);
+  const [customers, setCustomers] = useState<TCustomer[]>([]);
+
   const { getIndex } = getTabIndex(ETabIndices.ISSUE_FORM, isMobile);
+
+  useEffect(() => {
+    if (!projectId || !workspaceSlug) return;
+
+    const project = getProjectById(projectId);
+
+    if (project?.shops?.length && project?.customers?.length) {
+      // если данные есть, используем их
+      setShops(project.shops);
+      setCustomers(project.customers);
+    } else {
+      // если нет — подгружаем через API
+      fetchProjectDetails(workspaceSlug.toString(), projectId).then((fullProject) => {
+        setShops(fullProject.shops ?? []);
+        setCustomers(fullProject.customers ?? []);
+      });
+    }
+  }, [projectId, workspaceSlug, getProjectById, fetchProjectDetails]);
 
   //reset few fields on projectId change
   useEffect(() => {
@@ -175,6 +197,24 @@ export const IssueFormRoot: FC<IssueFormProps> = observer((props) => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projectId]);
+
+  // useEffect(() => {
+  // if (!projectDetails) return;
+
+  // const currentShop = watch("shop"); // TShop | null | undefined
+  // const currentShopId = currentShop?.id ?? null; // теперь string | null
+
+  // if (currentShopId && !projectDetails.shops?.some((s) => s.id === currentShopId)) {
+  //   setValue("shop", null); // сбрасываем объект
+  // }
+
+  // const currentCustomer = watch("customer"); // TCustomer | null | undefined
+  // const currentCustomerId = currentCustomer?.id ?? null;
+
+  // if (currentCustomerId && !projectDetails.customers?.some((c) => c.id === currentCustomerId)) {
+  //   setValue("customer", null);
+  // }
+  // }, [projectId, projectDetails, setValue, watch]);
 
   // Update the issue type id when the project id changes
   useEffect(() => {
@@ -507,9 +547,9 @@ export const IssueFormRoot: FC<IssueFormProps> = observer((props) => {
               <IssueCustomProperties
                 methods={methods}
                 data={{
-                  shops: projectDetails?.shops ?? [],
-                  customers: projectDetails?.customers ?? [],
-                  budget_source_options: data?.budget_source_options,
+                  shops,
+                  customers,
+                  budget_source_options: data?.budget_source_options ?? [],
                 }}
                 handleFormChange={handleFormChange}
                 t={t}

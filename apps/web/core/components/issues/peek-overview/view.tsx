@@ -265,7 +265,7 @@ export const IssueView: FC<IIssueView> = observer((props) => {
 
                       {/* Is Revision */}
                       <div className="flex items-center gap-2">
-                        <label className="w-1/3 text-sm text-custom-text-300">{("Is Revision")}</label>
+                        <label className="w-1/3 text-sm text-custom-text-300">{("Development")}</label>
                         <input
                           type="checkbox"
                           checked={issue.is_revision}

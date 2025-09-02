@@ -69,10 +69,10 @@ const ProjectCustomersList: React.FC<ProjectCustomersListProps> = observer(({ pr
   return (
     <>
       <SettingsHeading
-        title={t("project_settings.customers.label")}
-        description={t("project_settings.customers.description")}
+        title={t("")}
+        description={t("")}
         button={{
-          label: t("common.add_customer"),
+          label: t("add customer"),
           onClick: () => {
             openForm();
             captureClick({ elementName: PROJECT_SETTINGS_TRACKER_ELEMENTS.LABELS_HEADER_CREATE_BUTTON });

@@ -58,6 +58,7 @@ const ProjectShopsList: React.FC<ProjectShopsListProps> = observer(({ projectId,
     }
   };
 
+
   return (
     <>
       <SettingsHeading
@@ -102,41 +103,25 @@ const ProjectShopsList: React.FC<ProjectShopsListProps> = observer(({ projectId,
       {/* Список магазинов */}
       <div className="w-full py-2">
         {projectShops ? (
-          projectShops.length === 0 && !formVisible ? (
-            <div className="flex items-center justify-center h-full w-full">
-              <DetailedEmptyState
-                title=""
-                description=""
-                primaryButton={{
-                  text: t("project_settings.shops.create_first"),
-                  onClick: () => openForm(),
-                }}
-                assetPath={resolvedPath}
-                className="w-full !px-0 !py-0"
-                size="md"
-              />
-            </div>
-          ) : (
-            <div className="mt-3 space-y-2">
-              {projectShops.map((shop) => (
-                <div key={shop.id} className="flex items-center justify-between rounded border px-3 py-2 bg-white">
-                  <div>
-                    <div className="font-medium">{shop.name}</div>
-                  </div>
-                  {isEditable && (
-                    <div className="flex gap-2">
-                      <Button variant="primary" size="sm" onClick={() => openForm(shop)}>
-                        {t("common.edit")}
-                      </Button>
-                      <Button variant="danger" size="sm" onClick={() => handleDelete(shop)}>
-                        {t("common.delete")}
-                      </Button>
-                    </div>
-                  )}
+          <div className="mt-3 space-y-2">
+            {projectShops.map((shop) => (
+              <div key={shop.id} className="flex items-center justify-between rounded border px-3 py-2 bg-white">
+                <div>
+                  <div className="font-medium">{shop.name}</div>
                 </div>
-              ))}
-            </div>
-          )
+                {isEditable && (
+                  <div className="flex gap-2">
+                    <Button variant="primary" size="sm" onClick={() => openForm(shop)}>
+                      {t("common.edit")}
+                    </Button>
+                    <Button variant="danger" size="sm" onClick={() => handleDelete(shop)}>
+                      {t("common.delete")}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         ) : (
           !formVisible &&
           loading && (
