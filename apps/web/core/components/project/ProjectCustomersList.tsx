@@ -92,13 +92,13 @@ const ProjectCustomersList: React.FC<ProjectCustomersListProps> = observer(({ pr
           <Input
             value={phoneNumber}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhoneNumber(e.target.value)}
-            placeholder={t("common.phone_number")}
+            placeholder={t("Number")}
             className="mt-2"
           />
           <Input
             value={telegramLogin}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTelegramLogin(e.target.value)}
-            placeholder={t("common.telegram_login")}
+            placeholder={t("Telegram login")}
             className="mt-2"
           />
           <div className="flex gap-2 mt-3">
