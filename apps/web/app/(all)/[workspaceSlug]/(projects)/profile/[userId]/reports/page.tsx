@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { WorkspaceService } from "@/plane-web/services";
-import { useUser, useProject, useIssueDetail } from "@/hooks/store";
+import { useUser, useIssueDetail } from "@/hooks/store";
 import { Button } from "@plane/ui";
-import { copyUrlToClipboard, generateWorkItemLink } from "@plane/utils";
+import { generateWorkItemLink } from "@plane/utils";
+import { useTheme } from "next-themes";
+import { THEME_OPTIONS } from "@plane/constants";
 
 interface Issue {
   id: string;
@@ -16,7 +18,6 @@ interface Issue {
   project_id: string;
   sequence_id: string;
   identifier: string;
-
 }
 
 interface Report {
@@ -30,14 +31,16 @@ interface Report {
 
 export default function ReportPage({ params }: { params: { workspaceSlug: string } }) {
   const userStore = useUser();
-  const { getProjectIdentifierById } = useProject();
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [period, setPeriod] = useState<"last_7_days" | "this_week" | "this_month" | "prev_month">("this_week");
   const { issue: { getIssueById } } = useIssueDetail();
+  const { resolvedTheme } = useTheme(); // фактическая тема
+
+  // Получаем цвета для текущей темы
+  const currentThemeColors = THEME_OPTIONS.find(t => t.value === resolvedTheme) || THEME_OPTIONS[0];
 
   const getWorkItemLink = (issue: Issue) => {
-
     return generateWorkItemLink({
       workspaceSlug: params.workspaceSlug,
       projectId: issue.project_id,
@@ -80,8 +83,14 @@ export default function ReportPage({ params }: { params: { workspaceSlug: string
   if (error) return <p className="text-red-500">Ошибка: {error}</p>;
   if (!report) return <p>Нет данных</p>;
 
-return (
-    <div className="p-6">
+  return (
+    <div
+      className="p-6 min-h-screen"
+      style={{
+        backgroundColor: currentThemeColors.icon.color1,
+        color: currentThemeColors.icon.color2,
+      }}
+    >
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-2xl font-bold">Отчет по задачам</h1>
 
@@ -89,6 +98,10 @@ return (
           <Button
             variant={period === "this_week" ? "primary" : "outline-primary"}
             size="sm"
+            style={{
+              borderColor: currentThemeColors.icon.border,
+              color: currentThemeColors.icon.color2,
+            }}
             onClick={() => setPeriod("this_week")}
           >
             Эта неделя
@@ -97,6 +110,10 @@ return (
           <Button
             variant={period === "last_7_days" ? "primary" : "outline-primary"}
             size="sm"
+            style={{
+              borderColor: currentThemeColors.icon.border,
+              color: currentThemeColors.icon.color2,
+            }}
             onClick={() => setPeriod("last_7_days")}
           >
             Последние 7 дней
@@ -105,6 +122,10 @@ return (
           <Button
             variant={period === "this_month" ? "primary" : "outline-primary"}
             size="sm"
+            style={{
+              borderColor: currentThemeColors.icon.border,
+              color: currentThemeColors.icon.color2,
+            }}
             onClick={() => setPeriod("this_month")}
           >
             Этот месяц
@@ -113,6 +134,10 @@ return (
           <Button
             variant={period === "prev_month" ? "primary" : "outline-primary"}
             size="sm"
+            style={{
+              borderColor: currentThemeColors.icon.border,
+              color: currentThemeColors.icon.color2,
+            }}
             onClick={() => setPeriod("prev_month")}
           >
             Прошлый месяц
@@ -126,29 +151,34 @@ return (
         <p><b>Общая оценка:</b> {report.total_estimate}</p>
       </div>
 
-      <table className="min-w-full border border-gray-300">
+      <table
+        className="min-w-full border-collapse"
+        style={{
+          borderColor: currentThemeColors.icon.border,
+          backgroundColor: currentThemeColors.icon.color1,
+          color: currentThemeColors.icon.color2,
+        }}
+      >
         <thead>
-          <tr className="bg-gray-100">
-            <th className="border px-3 py-2 text-left">Название</th>
-            <th className="border px-3 py-2 text-left">Оценка</th>
-            <th className="border px-3 py-2 text-left">Завершено</th>
+          <tr>
+            <th className="px-3 py-2 border" style={{ borderColor: currentThemeColors.icon.border }}>Название</th>
+            <th className="px-3 py-2 border" style={{ borderColor: currentThemeColors.icon.border }}>Оценка</th>
+            <th className="px-3 py-2 border" style={{ borderColor: currentThemeColors.icon.border }}>Завершено</th>
           </tr>
         </thead>
         <tbody>
           {report.issues.map((issue, idx) => (
             <tr key={idx}>
-              <td className="border px-3 py-2">
-                <a
-                  href={getWorkItemLink(issue)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-custom-primary hover:underline"
-                >
-                  {issue.identifier + "-" + issue.sequence_id + " " + issue.name}
+              <td className="px-3 py-2 border" style={{ borderColor: currentThemeColors.icon.border }}>
+                <a href={getWorkItemLink(issue)} target="_blank" rel="noopener noreferrer"
+                  style={{ color: currentThemeColors.icon.color2 }}>
+                  {issue.identifier}-{issue.sequence_id} {issue.name}
                 </a>
               </td>
-              <td className="border px-3 py-2">{issue.estimate}</td>
-              <td className="border px-3 py-2">
+              <td className="px-3 py-2 border" style={{ borderColor: currentThemeColors.icon.border }}>
+                {issue.estimate}
+              </td>
+              <td className="px-3 py-2 border" style={{ borderColor: currentThemeColors.icon.border }}>
                 {issue.completed_at ? new Date(issue.completed_at).toLocaleString() : "-"}
               </td>
             </tr>

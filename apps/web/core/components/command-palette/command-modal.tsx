@@ -61,6 +61,7 @@ export const CommandModal: React.FC = observer(() => {
   const [isWorkspaceLevel, setIsWorkspaceLevel] = useState(false);
   const [pages, setPages] = useState<string[]>([]);
   const [searchInIssue, setSearchInIssue] = useState(false);
+  const [searchInDescription, setSearchInDescription] = useState(false);
   // plane hooks
   const { t } = useTranslation();
   // hooks
@@ -133,6 +134,7 @@ export const CommandModal: React.FC = observer(() => {
             ...(projectId ? { project_id: projectId.toString() } : {}),
             search: debouncedSearchTerm,
             workspace_search: !projectId ? true : isWorkspaceLevel,
+            include_description: searchInDescription,
           })
           .then((results) => {
             setResults(results);
@@ -152,7 +154,7 @@ export const CommandModal: React.FC = observer(() => {
         setIsSearching(false);
       }
     },
-    [debouncedSearchTerm, isWorkspaceLevel, projectId, workspaceSlug] // Only call effect if debounced search term changes
+    [debouncedSearchTerm, isWorkspaceLevel, projectId, workspaceSlug, searchInDescription] // Only call effect if debounced search term changes
   );
 
   return (
@@ -476,6 +478,15 @@ export const CommandModal: React.FC = observer(() => {
                       disabled={!projectId}
                       size="sm"
                     />
+                      <label className="flex items-center gap-2 text-xs text-custom-text-300">
+                    <input
+                      type="checkbox"
+                      checked={searchInDescription}
+                      onChange={() => setSearchInDescription((prev) => !prev)}
+                      className="h-4 w-4"
+                    />
+                    search by discription
+                  </label>
                   </div>
                 </div>
               </Dialog.Panel>

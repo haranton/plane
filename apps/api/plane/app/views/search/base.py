@@ -72,7 +72,10 @@ class GlobalSearchEndpoint(BaseAPIView):
         )
 
     def filter_issues(self, query, slug, project_id, workspace_search):
+        include_description = self.request.query_params.get("include_description", "false").lower() == "true"
         fields = ["name", "sequence_id", "project__identifier"]
+        if include_description:
+            fields.append("description_stripped")
         q = Q()
         for field in fields:
             if field == "sequence_id":
