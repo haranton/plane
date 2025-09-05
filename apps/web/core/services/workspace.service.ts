@@ -204,6 +204,7 @@ export class WorkspaceService extends APIService {
       search: string;
       workspace_search: boolean;
       include_description?: boolean;
+      status_category?: string;
     }
   ): Promise<IWorkspaceSearchResults> {
     return this.get(`/api/workspaces/${workspaceSlug}/search/`, {

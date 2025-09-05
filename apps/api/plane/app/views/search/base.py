@@ -73,6 +73,9 @@ class GlobalSearchEndpoint(BaseAPIView):
 
     def filter_issues(self, query, slug, project_id, workspace_search):
         include_description = self.request.query_params.get("include_description", "false").lower() == "true"
+        status_category = self.request.query_params.get("status_category")
+        print(status_category, flush=True)
+
         fields = ["name", "sequence_id", "project__identifier"]
         if include_description:
             fields.append("description_stripped")
@@ -96,6 +99,16 @@ class GlobalSearchEndpoint(BaseAPIView):
 
         if workspace_search == "false" and project_id:
             issues = issues.filter(project_id=project_id)
+
+        if status_category == "closed":
+            state_in = ["Done", "Cancelled"]
+            issues = issues.filter(state__name__in=state_in)
+        elif status_category == "open":
+            exclude_state_in = ["Done", "Cancelled"]
+            issues = issues.exclude(state__name__in=exclude_state_in)
+
+
+        issues = issues.distinct().order_by('-created_at')
 
         return issues.distinct().values(
             "name",

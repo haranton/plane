@@ -62,6 +62,7 @@ export const CommandModal: React.FC = observer(() => {
   const [pages, setPages] = useState<string[]>([]);
   const [searchInIssue, setSearchInIssue] = useState(false);
   const [searchInDescription, setSearchInDescription] = useState(false);
+  const [statusCategory, setStatusCategory] = useState<"all" | "open" | "closed">("all");
   // plane hooks
   const { t } = useTranslation();
   // hooks
@@ -135,6 +136,7 @@ export const CommandModal: React.FC = observer(() => {
             search: debouncedSearchTerm,
             workspace_search: !projectId ? true : isWorkspaceLevel,
             include_description: searchInDescription,
+            status_category: statusCategory,
           })
           .then((results) => {
             setResults(results);
@@ -154,7 +156,7 @@ export const CommandModal: React.FC = observer(() => {
         setIsSearching(false);
       }
     },
-    [debouncedSearchTerm, isWorkspaceLevel, projectId, workspaceSlug, searchInDescription] // Only call effect if debounced search term changes
+    [debouncedSearchTerm, isWorkspaceLevel, projectId, workspaceSlug, searchInDescription, statusCategory] // Only call effect if debounced search term changes
   );
 
   return (
@@ -194,12 +196,13 @@ export const CommandModal: React.FC = observer(() => {
             >
               <Dialog.Panel className="relative flex w-full max-w-2xl transform flex-col items-center justify-center divide-y divide-custom-border-200 divide-opacity-10 rounded-lg bg-custom-background-100 shadow-custom-shadow-md transition-all">
                 <div className="w-full max-w-2xl">
-                  <Command
-                    filter={(value, search) => {
-                      if (value.toLowerCase().includes(search.toLowerCase())) return 1;
-                      return 0;
-                    }}
-                    shouldFilter={searchTerm.length > 0}
+                  <Command 
+                    shouldFilter={false}
+                    // filter={(value, search) => {
+                    //   if (value.toLowerCase().includes(search.toLowerCase())) return 1;
+                    //   return 0;
+                    // }}
+                    //shouldFilter={searchTerm.length > 0}
                     onKeyDown={(e: any) => {
                       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
                         e.preventDefault();
@@ -321,7 +324,6 @@ export const CommandModal: React.FC = observer(() => {
                           </Loader>
                         </Command.Loading>
                       )}
-
                       {debouncedSearchTerm !== "" && (
                         <CommandPaletteSearchResults closePalette={closePalette} results={results} />
                       )}
@@ -486,6 +488,19 @@ export const CommandModal: React.FC = observer(() => {
                       className="h-4 w-4"
                     />
                     search by discription
+                  </label>
+
+                <label className="flex items-center gap-2 text-xs text-custom-text-300">
+                    <span>Status:</span>
+                    <select
+                      value={statusCategory}
+                      onChange={(e) => setStatusCategory(e.target.value as "all" | "open" | "closed")}
+                      className="h-6 rounded border border-custom-border-200 bg-custom-background-80 text-xs text-custom-text-200"
+                    >
+                      <option value="all">all</option>
+                      <option value="open">open</option>
+                      <option value="closed">closed</option>
+                    </select>
                   </label>
                   </div>
                 </div>
