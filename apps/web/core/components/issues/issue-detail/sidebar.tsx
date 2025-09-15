@@ -62,38 +62,6 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
   const maxDate = issue.target_date ? getDate(issue.target_date) : null;
   maxDate?.setDate(maxDate.getDate());
 
-  const onShopChange = (shopId: string | undefined) => {
-    const payload = {
-      shop: shopId ?? null, 
-    };
-
-    issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
-    console.log(getIssueById(issueId));
-  };
-
-  const onCustomerChange = (customerId: string | undefined) => {
-    const payload = {
-      customer: customerId ?? null, 
-    };
-
-    issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
-    console.log(getIssueById(issueId)); 
-  };
-
-  const selectedCustomer = issue.customers?.find(
-    (c) => c.id === (typeof issue.customer === "string" ? issue.customer : issue.customer?.id)
-  );
-
-  const onBudgetSourceChange = (budgetSource: string) => {
-    const valueToSave = budgetSource || BUDGET_SOURCE_OPTIONS[0].value;
-
-    issueOperations.update(workspaceSlug, projectId, issueId, {
-      budget_source: valueToSave,
-    } as any);
-
-    console.log(getIssueById(issueId));
-  };
-
   return (
     <>
       <div className="flex items-center h-full w-full flex-col divide-y-2 divide-custom-border-200 overflow-hidden">
@@ -316,96 +284,6 @@ export const IssueDetailsSidebar: React.FC<Props> = observer((props) => {
                 />
               </div>
             </div>
-
-            <div className="flex min-h-8 gap-2">
-              <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
-                <Tag className="h-4 w-4 flex-shrink-0" />
-                <span>{t("Shop")}</span>
-              </div>
-                <select
-                  value={typeof issue.shop === "string" ? issue.shop : issue.shop?.id ?? ""}
-                  onChange={(e) => onShopChange(e.target.value || undefined)}
-                  disabled={!isEditable}
-                  className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
-                >
-                  <option value="">{t("common.no_shop")}</option>
-                  {issue.shops?.map((shop) => (
-                    <option key={shop.id} value={shop.id}>
-                      {shop.name}
-                    </option>
-                  ))}
-                </select>
-            </div>
-
-            <div className="flex min-h-8 gap-2">
-                <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
-                  <Tag className="h-4 w-4 flex-shrink-0" />
-                  <span>{t("Customer")}</span>
-                </div>
-                <select
-                  value={typeof issue.customer === "string" ? issue.customer : issue.customer?.id ?? ""}
-                  onChange={(e) => onCustomerChange(e.target.value || undefined)}
-                  disabled={!isEditable}
-                  className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
-                >
-                  <option value="">{t("common.no_customer")}</option>
-                  {issue.customers?.map((customer) => (
-                    <option key={customer.id} value={customer.id}>
-                      {customer.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {selectedCustomer && (
-                <div className="mt-4 space-y-1 text-sm text-custom-text-700">
-                  <div>
-                    <strong>{t("Phone")}:</strong> {selectedCustomer.phone_number}
-                  </div>
-                  <div>
-                    <strong>{t("Telegram")}:</strong> {selectedCustomer.telegram_login}
-                  </div>
-                </div>
-              )}
-
-              <div className="flex min-h-8 gap-2">
-                <div className="flex w-2/5 flex-shrink-0 gap-1 pt-2 text-sm text-custom-text-300">
-                  <Tag className="h-4 w-4 flex-shrink-0" />
-                  <span>{t("Budget Source")}</span>
-                </div>
-                <select
-                  value={issue.budget_source ?? BUDGET_SOURCE_OPTIONS[0].value} // используем дефолт только если поле пустое
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    onBudgetSourceChange(value);
-                  }}
-                  className="h-full min-h-8 w-3/5 flex-grow flex items-center text-sm text-custom-text-700 rounded border border-custom-border-300 px-2 py-1"
-                  disabled={!isEditable}
-                >
-                  {BUDGET_SOURCE_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex min-h-8 gap-2 items-center">
-                <div className="flex w-2/5 flex-shrink-0 gap-1 text-sm text-custom-text-300">
-                  <span>{t("Development")}</span>
-                </div>
-                <input
-                  type="checkbox"
-                  checked={issue.is_revision}
-                  onChange={(e) => {
-                    const payload = {
-                      is_revision: e.target.checked,
-                    };
-                    issueOperations.update(workspaceSlug, projectId, issueId, payload as any);
-                  }}
-                  className="h-4 w-4"
-                />
-              </div>
 
             <IssueWorklogProperty
               workspaceSlug={workspaceSlug}
